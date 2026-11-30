@@ -5,13 +5,14 @@
   publish = "site"
   command = "# no build — site/ is already plain HTML"
 
-# Fonts and photos rarely change; let browsers cache them for a week.
+# Filenames are not content-hashed, so cache for a day and revalidate after that
+# (a same-name photo swap shows up within 24h).
 [[headers]]
   for = "/fonts/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=86400, must-revalidate"
 
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=86400, must-revalidate"

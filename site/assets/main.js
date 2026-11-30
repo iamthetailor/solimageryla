@@ -148,7 +148,7 @@
 
     var data = new FormData(form);
     var service = String(data.get('serviceType') || '');
-    var name = String(data.get('fullName') || '').trim();
+    var name = String(data.get('fullName') || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 100);
     // Subject line of the Netlify notification email.
     data.set('subject', 'New ' + (service || 'consultation') + ' inquiry from ' + name + ' — respond within 2 hours!');
 
@@ -170,6 +170,20 @@
         errorBox.classList.remove('hidden');
         setSubmitting(false);
       });
+  });
+
+  // Returning via Back from /thank-you/ either restores this page from the back/forward
+  // cache exactly as it was left (modal open, submit disabled) or refills the fields
+  // the browser remembered — start with a fresh, closed form either way.
+  // Only on history navigation: on a first visit pageshow fires after every photo has
+  // loaded, and the visitor may already be typing in the form.
+  window.addEventListener('pageshow', function (e) {
+    var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (!e.persisted && !(nav && nav.type === 'back_forward')) return;
+    form.reset();
+    setSubmitting(false);
+    errorBox.classList.add('hidden');
+    closeModal();
   });
 
   // ---- Scroll-in animations -----------------------------------------------

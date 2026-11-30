@@ -6,10 +6,11 @@
   "scripts": {
     "build:css": "tailwindcss -i styles/site.css -o site/assets/site.css --minify",
     "watch:css": "tailwindcss -i styles/site.css -o site/assets/site.css --watch",
-    "serve": "npx --yes serve site -l 3000"
+    "serve": "serve site -l 3000"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.1.13",
+    "serve": "14.2.4",
     "tailwindcss": "4.1.13"
   }
 }
