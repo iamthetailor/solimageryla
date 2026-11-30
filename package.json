@@ -1,29 +1,15 @@
 {
   "name": "sol-imagery",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "description": "Sol Imagery static site (plain HTML/CSS/JS in site/, deployed to Netlify).",
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "@types/nodemailer": "^7.0.4",
-    "next": "15.5.9",
-    "nodemailer": "^7.0.11",
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "build:css": "tailwindcss -i styles/site.css -o site/assets/site.css --minify",
+    "watch:css": "tailwindcss -i styles/site.css -o site/assets/site.css --watch",
+    "serve": "npx --yes serve site -l 3000"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "15.5.3",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "@tailwindcss/cli": "4.1.13",
+    "tailwindcss": "4.1.13"
   }
 }

@@ -1,37 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sol Imagery — solimagery.com
 
-## Getting Started
+Plain static website: HTML, CSS and a little vanilla JavaScript. No framework, no
+server code, no build step needed to deploy.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+site/                  ← everything that gets published
+  index.html           homepage (hero, work, packages, about, testimonials, booking modal)
+  thank-you/index.html shown after a booking form submission (fires the Meta "Lead")
+  assets/site.css      compiled Tailwind CSS (generated — see "Editing styles")
+  assets/main.js       nav, mobile menu, booking modal, form submit, scroll animations
+  assets/thank-you.js  Meta Pixel Lead tracking for the thank-you page
+  images/  fonts/  favicon.ico
+styles/site.css        Tailwind source for assets/site.css
+netlify.toml           Netlify config (publish = "site", no build)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploying on Netlify
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Option A — connect the GitHub repo (recommended).** In Netlify: *Add new site → Import
+an existing project → GitHub → `iamthetailor/solimageryla`*. `netlify.toml` already sets
+the publish directory to `site` with no build command, so just click Deploy.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Option B — drag and drop.** Drag the `site/` folder onto
+<https://app.netlify.com/drop>.
 
-## Learn More
+Then point the `solimagery.com` domain at the Netlify site (*Domain management*).
 
-To learn more about Next.js, take a look at the following resources:
+## Booking form → Netlify Forms
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The booking form is a [Netlify Form](https://docs.netlify.com/manage/forms/setup/)
+named `contact` (no server code). After the first deploy:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Site configuration → Forms → Enable form detection**, then redeploy once so Netlify
+   registers the `contact` form.
+2. **Forms → Form notifications → Add notification → Email notification** and enter the
+   inbox that should receive booking requests (e.g. Info@solimagery.com). Each email's
+   subject reads "New Luxury Photobooth — Signature inquiry from Jane Doe — respond within
+   2 hours!".
+3. Submissions are also listed under **Forms → contact** in the Netlify dashboard.
 
-## Deploy on Vercel
+Spam protection: a hidden honeypot field (`bot-field`) plus Netlify's built-in filtering.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+> The old Next.js version also emailed the **client** an automatic "thank you" confirmation
+> through Gmail. Netlify Forms only notifies you, so that auto-reply no longer goes out.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# solimageryla
+## Meta Pixel
+
+Pixel `1874801066532283` loads on both pages. The thank-you page fires `Lead` (with the
+package name and value) only when the visitor arrived from a real form submission —
+direct visits and refreshes don't count.
+
+## Editing
+
+- **Text / images:** edit `site/index.html` directly and redeploy.
+- **Styles:** classes are Tailwind. If you add a Tailwind class that isn't used anywhere
+  yet, rebuild the CSS:
+
+  ```bash
+  npm install        # once
+  npm run build:css  # regenerates site/assets/site.css — commit it
+  ```
+
+- **Preview locally:** `npm run serve` and open <http://localhost:3000>. (The form only
+  works once deployed on Netlify.)

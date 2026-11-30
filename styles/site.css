@@ -1,0 +1,149 @@
+/*
+ * Tailwind source for site/assets/site.css.
+ * Rebuild after changing classes in the HTML or JS under site/:
+ *   npm run build:css
+ */
+@import "tailwindcss" source(none);
+@source "../site";
+
+/* Editor's Note Font Family */
+@font-face {
+  font-family: 'Editor\'s Note';
+  src: url('/fonts/editors-note/EditorsNote-Light-iF664322be5b734.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Editor\'s Note';
+  src: url('/fonts/editors-note/EditorsNote-Regular-iF664322be6e849.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Editor\'s Note';
+  src: url('/fonts/editors-note/EditorsNote-Medium-iF664322be6500a.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Editor\'s Note';
+  src: url('/fonts/editors-note/EditorsNote-LightItalic-iF664322be6092b.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-editors-note: 'Editor\'s Note', serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Smooth scroll offset for fixed navigation */
+section { scroll-margin-top: 80px; }
+
+/* Header typography using Editor's Note font */
+h1, h2, h3, h4, h5, h6 { font-family: 'Editor\'s Note', serif; }
+
+/* ---- Gold submit button (was inline style + JS hover handlers) ---- */
+.btn-gold {
+  background: linear-gradient(135deg, #b8996b 0%, #c2a474 50%, #b8996b 100%);
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(206, 176, 126, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+.btn-gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, #a08558 0%, #b8996b 50%, #a08558 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    0 8px 20px rgba(184, 153, 107, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+}
+.btn-shine {
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: shine 2s infinite;
+}
+
+/* ---- Luxury animations ---- */
+@keyframes shine {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+@keyframes luxuryFadeInUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes luxurySlideInLeft {
+  0% { opacity: 0; transform: translateX(-60px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes luxurySlideInRight {
+  0% { opacity: 0; transform: translateX(60px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes luxuryScaleIn {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Scroll animations: hidden start states only apply when JS is running
+   (html.js), so the content stays visible without JavaScript. */
+.js .scroll-animate { opacity: 0; transform: translateY(40px); transition: none; }
+.js .scroll-animate.fade-up { opacity: 0; transform: translateY(40px); }
+.js .scroll-animate.slide-left { opacity: 0; transform: translateX(-60px); }
+.js .scroll-animate.slide-right { opacity: 0; transform: translateX(60px); }
+.js .scroll-animate.scale-in { opacity: 0; transform: scale(0.9); }
+
+.js .scroll-animate.animate-in.fade-up { animation: luxuryFadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.js .scroll-animate.animate-in.slide-left { animation: luxurySlideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.js .scroll-animate.animate-in.slide-right { animation: luxurySlideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.js .scroll-animate.animate-in.scale-in { animation: luxuryScaleIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Staggered delays */
+.scroll-animate.delay-200 { animation-delay: 200ms; }
+.scroll-animate.delay-400 { animation-delay: 400ms; }
+.scroll-animate.delay-600 { animation-delay: 600ms; }
+.scroll-animate.delay-800 { animation-delay: 800ms; }
+.scroll-animate.delay-1000 { animation-delay: 1000ms; }
+
+/* Hero entrance animation */
+.hero-element {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: luxuryFadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-element:nth-child(1) { animation-delay: 200ms; }
+.hero-element:nth-child(2) { animation-delay: 400ms; }
+.hero-element:nth-child(3) { animation-delay: 600ms; }
+.hero-element:nth-child(4) { animation-delay: 800ms; }
+.hero-element:nth-child(5) { animation-delay: 1000ms; }
